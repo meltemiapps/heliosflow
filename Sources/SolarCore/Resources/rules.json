@@ -1,0 +1,186 @@
+{
+ "parts": [
+  {
+   "id": "pvIsolator",
+   "name": "Panel isolator",
+   "level": "danger",
+   "topic": "isolation",
+   "missing": "Nothing can disconnect the panels, which are live whenever there is light. Add a DC-rated isolator or breaker.",
+   "absent": "No isolator"
+  },
+  {
+   "id": "stringFuses",
+   "name": "String fuses",
+   "level": "danger",
+   "topic": "pvFuse",
+   "missing": "With three or more strings in parallel, a faulty string receives the current of all the others. Add a fuse to each string.",
+   "absent": "No fuses"
+  },
+  {
+   "id": "pvSPD",
+   "name": "DC surge protection",
+   "level": "warning",
+   "topic": "surge",
+   "missing": "A nearby lightning strike can send a surge down the panel cables and destroy the controller. Add a DC surge protective device.",
+   "absent": "No DC surge"
+  },
+  {
+   "id": "controllerBreaker",
+   "name": "Controller breaker",
+   "level": "danger",
+   "topic": "overcurrent",
+   "missing": "The cable between controller and battery has no protection. A short circuit would draw thousands of amps from the battery.",
+   "absent": "No breaker"
+  },
+  {
+   "id": "batteryFuse",
+   "name": "Main battery fuse",
+   "level": "danger",
+   "topic": "overcurrent",
+   "missing": "Nothing limits a short circuit between battery and inverter. Fit a Class T or NH fuse close to the positive terminal.",
+   "absent": "No fuse"
+  },
+  {
+   "id": "batteryIsolator",
+   "name": "Battery isolator",
+   "level": "danger",
+   "topic": "batteryIsolation",
+   "missing": "The battery cannot be disconnected for work or in an emergency. Add a DC isolator rated for the full battery current.",
+   "absent": "No isolator"
+  },
+  {
+   "id": "precharge",
+   "name": "Inverter pre-charge",
+   "level": "warning",
+   "topic": "manual",
+   "missing": "Empty inverter capacitors look like a short circuit when first connected. The spark can weld the isolator or blow the main fuse.",
+   "absent": "No pre-charge"
+  },
+  {
+   "id": "bms",
+   "name": "Battery management system",
+   "level": "danger",
+   "topic": "battery",
+   "missing": "Lithium cells need a BMS that disconnects them when they are too full, too empty, too hot or too cold.",
+   "absent": "No BMS"
+  },
+  {
+   "id": "acBreaker",
+   "name": "AC breaker",
+   "level": "danger",
+   "topic": "overcurrent",
+   "missing": "The AC cable has no protection against overload.",
+   "absent": "No breaker"
+  },
+  {
+   "id": "rcd",
+   "name": "RCD / GFCI",
+   "level": "danger",
+   "topic": "shock",
+   "missing": "Without a 30 mA RCD (or a GFCI in North America) a person touching a live part is not protected.",
+   "absent": "No RCD"
+  },
+  {
+   "id": "acSPD",
+   "name": "AC surge protection",
+   "level": "warning",
+   "topic": "surge",
+   "missing": "Surges can damage the inverter and appliances. Add an AC surge protective device at the distribution board.",
+   "absent": "No AC surge"
+  },
+  {
+   "id": "earthing",
+   "name": "Earthing and bonding",
+   "level": "danger",
+   "topic": "earthing",
+   "missing": "Panel frames and metal cases could become live after a fault. Bond them to one earth bar, and have the neutral-to-earth bond checked.",
+   "absent": "No earthing"
+  }
+ ],
+ "topics": {
+  "voc": {
+   "NEC": "NEC 690.7",
+   "BS7671": "BS 7671 Section 712",
+   "IEC": "IEC 60364-7-712",
+   "ASNZS": "AS/NZS 5033",
+   "JIS": "IEC 62548"
+  },
+  "pvCurrent": {
+   "NEC": "NEC 690.8",
+   "BS7671": "BS 7671 Section 712",
+   "IEC": "IEC 60364-7-712",
+   "ASNZS": "AS/NZS 5033",
+   "JIS": "IEC 62548"
+  },
+  "pvFuse": {
+   "NEC": "NEC 690.9",
+   "BS7671": "BS 7671 Section 712",
+   "IEC": "IEC 60364-7-712",
+   "ASNZS": "AS/NZS 5033",
+   "JIS": "IEC 62548"
+  },
+  "isolation": {
+   "NEC": "NEC 690.13",
+   "BS7671": "BS 7671 Section 712 and 537",
+   "IEC": "IEC 60364-7-712",
+   "ASNZS": "AS/NZS 5033",
+   "JIS": "IEC 62548"
+  },
+  "surge": {
+   "NEC": "NEC Article 242",
+   "BS7671": "BS 7671 Sections 443 and 534",
+   "IEC": "IEC 60364-4-44 and 5-53",
+   "ASNZS": "AS/NZS 3000 Appendix F",
+   "JIS": "IEC 60364-4-44"
+  },
+  "overcurrent": {
+   "NEC": "NEC Article 240",
+   "BS7671": "BS 7671 Chapter 43",
+   "IEC": "IEC 60364-4-43",
+   "ASNZS": "AS/NZS 3000 and 4509",
+   "JIS": "JIS C 0364-4-43"
+  },
+  "batteryIsolation": {
+   "NEC": "NEC Article 706",
+   "BS7671": "BS 7671 Chapter 46",
+   "IEC": "IEC 60364-5-53",
+   "ASNZS": "AS/NZS 5139 and 4509",
+   "JIS": "JIS C 0364"
+  },
+  "battery": {
+   "NEC": "NEC Article 706",
+   "BS7671": "Battery maker's manual, IEC 62619",
+   "IEC": "Battery maker's manual, IEC 62619",
+   "ASNZS": "AS/NZS 5139",
+   "JIS": "JIS C 8715-2"
+  },
+  "manual": {
+   "NEC": "Inverter maker's manual",
+   "BS7671": "Inverter maker's manual",
+   "IEC": "Inverter maker's manual",
+   "ASNZS": "Inverter maker's manual",
+   "JIS": "Inverter maker's manual"
+  },
+  "shock": {
+   "NEC": "NEC 210.8",
+   "BS7671": "BS 7671 411.3.3",
+   "IEC": "IEC 60364-4-41",
+   "ASNZS": "AS/NZS 3000",
+   "JIS": "JIS C 0364-4-41"
+  },
+  "earthing": {
+   "NEC": "NEC Article 250 and 690 Part V",
+   "BS7671": "BS 7671 Chapter 54",
+   "IEC": "IEC 60364-5-54",
+   "ASNZS": "AS/NZS 3000 and 5033",
+   "JIS": "JIS C 0364-5-54"
+  },
+  "cable": {
+   "NEC": "NEC 310.16 and 240.6",
+   "BS7671": "BS 7671 Appendix 4",
+   "IEC": "IEC 60364-5-52",
+   "ASNZS": "AS/NZS 3008",
+   "JIS": "JIS C 0364-5-52"
+  }
+ }
+}

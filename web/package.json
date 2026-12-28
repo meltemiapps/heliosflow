@@ -1,0 +1,9 @@
+{
+  "name": "heliosflow-web",
+  "version": "1.0.0",
+  "description": "HeliosFlow in the browser: works offline, no tracking, no dependencies",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.js", "build": "node tools/build.mjs", "start": "npm run build && node tools/serve.mjs" }
+}
