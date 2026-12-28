@@ -176,3 +176,14 @@ struct Verdict: View {
 }
 
 func kWh(_ wh: Double) -> String { num(wh / 1000) + " kWh" }
+
+/// The orange button. A Mac window in the background draws it dark, so its text turns light there.
+private struct MainButton: ViewModifier {
+    #if os(macOS)
+    @Environment(\.appearsActive) private var active
+    #else
+    private let active = true
+    #endif
+    func body(content: Content) -> some View { content.buttonStyle(.glassProminent).foregroundStyle(active ? Theme.deep : Theme.ink) }
+}
+extension View { func mainButton() -> some View { modifier(MainButton()) } }

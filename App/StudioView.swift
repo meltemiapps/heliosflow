@@ -130,7 +130,7 @@ struct WiringPanel: View {
         HStack {
             Button("Previous", systemImage: "chevron.left") { playing = false; go(step - 1) }.disabled(step == 0)
             Spacer()
-            Button(playing ? "Pause" : "Play", systemImage: playing ? "pause.fill" : "play.fill") { if !playing && step == steps.count - 1 { go(0) }; playing.toggle() }.buttonStyle(.glassProminent).foregroundStyle(Theme.deep)
+            Button(playing ? "Pause" : "Play", systemImage: playing ? "pause.fill" : "play.fill") { if !playing && step == steps.count - 1 { go(0) }; playing.toggle() }.mainButton()
             Spacer()
             Button("Next", systemImage: "chevron.right") { playing = false; go(step + 1) }.disabled(step == steps.count - 1)
         }

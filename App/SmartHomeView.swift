@@ -23,7 +23,7 @@ struct SmartHomeView: View {
                     #if os(iOS)
                         .textInputAutocapitalization(.never).keyboardType(.URL)
                     #endif
-                    Button(live ? "Stop" : "Connect") { live.toggle() }.buttonStyle(.glassProminent).foregroundStyle(Theme.deep).disabled(host.trimmingCharacters(in: .whitespaces).isEmpty)
+                    Button(live ? "Stop" : "Connect") { live.toggle() }.mainButton().disabled(host.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
                 if let r = reading, live {
                     Row("Solar", "\(num(r.pvWatts, 0)) W"); Row("House", "\(num(r.loadWatts, 0)) W"); Row(r.batteryWatts >= 0 ? "Battery charging" : "Battery giving", "\(num(abs(r.batteryWatts), 0)) W, \(num(r.batteryVolts)) V"); Row("Battery charge", "\(num(r.soc, 0)) %")
@@ -32,7 +32,7 @@ struct SmartHomeView: View {
                 Note("Reads a Cerbo GX or other GX device straight over your own network. On the GX, turn on Settings, Integrations, Modbus TCP. HeliosFlow only reads and never changes a setting.")
             }
             Card(title: "Home Assistant", icon: "house.badge.wifi") {
-                Text("A ready package with sensors, energy totals (Riemann sums), daily meters and a bridge to Apple Home.").foregroundStyle(Theme.soft)
+                Text("A ready package with sensors, energy totals (Riemann sums), daily meters and a bridge to Apple Home.").foregroundStyle(Theme.soft).fixedSize(horizontal: false, vertical: true)
                 Choice("Data from", selection: $source) { ForEach(HomeAssistant.Source.allCases) { Text($0.name).tag($0) } }
                 CodeBox(name: "heliosflow.yaml", text: HomeAssistant.yaml(studio.design, source: source, host: host))
                 Note("Save it as config/packages/heliosflow.yaml, check the configuration, then restart Home Assistant.")

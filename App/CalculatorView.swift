@@ -50,7 +50,7 @@ struct CalculatorView: View {
         } right: {
             Card(title: "Size it for me", icon: "wand.and.stars") {
                 Text("Choose panels, batteries, inverter and controllers that carry your loads at your location.").foregroundStyle(Theme.soft)
-                Button("Use recommended sizes") { confirm = true }.buttonStyle(.glassProminent).foregroundStyle(Theme.deep).disabled(studio.design.loads.isEmpty)
+                Button("Use recommended sizes") { confirm = true }.mainButton().disabled(studio.design.loads.isEmpty)
                     .confirmationDialog("Replace the current panels, batteries, inverter and controller?", isPresented: $confirm, titleVisibility: .visible) { Button("Use recommended sizes") { studio.design.applyRecommendations() } }
             }
             Card(title: "Solar panels", icon: "square.grid.3x3") {

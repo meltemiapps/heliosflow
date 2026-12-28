@@ -14,7 +14,7 @@ struct SunView: View {
         Page(title: "GPS & Sun") {
             Card(title: "Location", icon: "location") {
                 Button { locator.locate { studio.design.move(latitude: $0, longitude: $1, region: nil) } } label: { if locator.busy { ProgressView().controlSize(.small) } else { Label("Use my location", systemImage: "location.fill") } }
-                    .buttonStyle(.glassProminent).foregroundStyle(Theme.deep).disabled(locator.busy)
+                    .mainButton().disabled(locator.busy)
                 if let p = locator.problem { Text(p).font(.subheadline).foregroundStyle(Theme.alert) }
                 Fields {
                     NumberField("Latitude (south is negative)", Binding(get: { site.latitude }, set: { if $0 != site.latitude { studio.design.move(latitude: $0, longitude: site.longitude, region: nil) } }), unit: "°", in: -90...90, digits: 4)
