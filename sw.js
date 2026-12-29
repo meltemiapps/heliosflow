@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Keeps every file on the device so the app works offline. The build fills in the version and the list.
+const VERSION = 'heliosflow-463b64f2ece3', FILES = ["./","LICENSE.txt","app.js","circuit.js","core.js","data/bms.json","data/climate.bin","data/countries.bin","data/guides.json","data/regions.json","data/rules.json","data/schematic.json","img/apple-touch-icon.png","img/favicon-32.png","img/icon-192.png","img/icon-512.png","img/logo.png","img/wall-aegean-tall.jpg","img/wall-aegean-wide.jpg","img/wall-dark-tall.jpg","img/wall-dark-wide.jpg","img/wall-light-tall.jpg","img/wall-light-wide.jpg","index.html","manifest.webmanifest","store.js","style.css"];
+addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
+addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('heliosflow-') && x !== VERSION).map(x => caches.delete(x)))).then(() => clients.claim())));
+addEventListener('fetch', e => { if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request))); });

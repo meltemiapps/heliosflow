@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en"><head><meta charset="utf-8">
+<title>HeliosFlow solar studio</title>
+<meta name="description" content="Design, check and learn to build an off-grid solar system. Free, open source, works offline, no tracking.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#266287">
+<link rel="icon" type="image/png" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head><body>
+<nav id="nav" aria-label="Sections"></nav>
+<main>
+<header><img src="img/logo.png" alt="" width="76" height="76"><div><h1>HELIOSFLOW</h1><p>Off-grid solar studio</p></div></header>
+<ul class="chips"><li><svg><use href="#i-off"/></svg>Works offline</li><li><svg><use href="#i-no"/></svg>No tracking</li><li><svg><use href="#i-home"/></svg>Home Assistant ready</li></ul>
+<p id="problem" class="bad" role="alert" hidden></p>
+<div id="view"><p>Loading</p></div>
+<p class="fine">Results are planning estimates. Have a qualified electrician check the design against your local rules before you build.</p>
+</main>
+<dialog id="dialog" aria-label="Designs and export"></dialog>
+<div id="report"></div>
+<input id="file" type="file" accept=".json,application/json" hidden aria-label="Design file">
+<svg hidden><defs id="icons"></defs></svg>
+<noscript>HeliosFlow needs JavaScript. It runs on your device only.</noscript>
+<script type="module" src="app.js"></script>
+</body></html>
