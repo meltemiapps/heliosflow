@@ -101,6 +101,13 @@ public struct SystemDesign: Codable, Hashable, Sendable {
     public mutating func setRegion(_ r: Region) {
         site.region = r.iso; wires = r.wireSystem; inverter.splitPhase = r.family == .nec && r.highVolts != nil
     }
+    /// A first design for these appliances at this place, with the calculated sizes.
+    public static func starter(loads: [Load], latitude: Double, longitude: Double) -> SystemDesign {
+        var d = example
+        d.name = "My system"; d.loads = loads
+        d.move(latitude: latitude, longitude: longitude, region: nil); d.applyRecommendations()
+        return d
+    }
     /// Sets panels, strings, batteries, inverter and controllers to the calculated sizes.
     public mutating func applyRecommendations() {
         let peak = LoadSummary(loads, inverterEfficiency: inverter.efficiency)
@@ -323,4 +330,13 @@ public struct FlowState: Codable, Hashable, Sendable, Identifiable {
     /// Demand that could not be met because the battery reached its lower limit.
     public var shortWatts: Double
     public var id: Int { hour }
+}
+
+/// A number as typed, with either a point or a comma before the decimals, whatever the device's region. Nil when it is not a number.
+public func typedNumber(_ text: String) -> Double? {
+    var t = text.filter { !$0.isWhitespace }.replacingOccurrences(of: "\u{2212}", with: "-").replacingOccurrences(of: ",", with: ".")
+    // With several marks, as in 1,234.5, only the last one starts the decimals.
+    if let last = t.lastIndex(of: ".") { t = t[..<last].replacingOccurrences(of: ".", with: "") + t[last...] }
+    guard let v = Double(t), v.isFinite, !t.lowercased().contains(where: { $0.isLetter }) else { return nil }
+    return v
 }

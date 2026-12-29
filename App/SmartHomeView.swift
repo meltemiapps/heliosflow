@@ -50,7 +50,7 @@ struct SmartHomeView: View {
                 Choice("BMS", selection: $bms) { ForEach(BMSProfile.all) { Text($0.name).tag($0.id) } }
                 let p = BMSProfile.all.first { $0.id == bms }!, c = ChargeSettings(studio.design.chemistry, system: studio.design.systemVolts)
                 Row("Port", p.port); Row("Protocol", p.protocolName)
-                Text("Request: \(p.request)").font(.footnote.monospaced()).foregroundStyle(Theme.cyan).textSelection(.enabled)
+                Text("Request: \(p.request)").font(.footnote.monospaced()).foregroundStyle(Theme.cyan).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                 CodeBox(name: "battery-bms.yaml", text: p.esphome)
                 Divider()
                 Text("Charge settings to start from").fontWeight(.medium)
@@ -60,7 +60,7 @@ struct SmartHomeView: View {
             }
             Card(title: "Modbus RTU request", icon: "cable.connector.horizontal") {
                 Fields { NumberField("Unit", $unit, in: 1...247); NumberField("First register", $address, in: 0...65535); NumberField("Registers", $count, in: 1...125) }
-                Text(Modbus.rtuRead(unit: UInt8(unit), address: UInt16(address), count: UInt16(count)).map { String(format: "%02X", $0) }.joined(separator: " ")).font(.body.monospaced()).foregroundStyle(Theme.cyan).textSelection(.enabled)
+                Text(Modbus.rtuRead(unit: UInt8(unit), address: UInt16(address), count: UInt16(count)).map { String(format: "%02X", $0) }.joined(separator: " ")).font(.body.monospaced()).foregroundStyle(Theme.cyan).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                 Note("Function 3, read holding registers, with the CRC at the end. Use it to test an inverter over RS485.")
             }
             Card(title: "Where your data goes", icon: "hand.raised") {
@@ -88,7 +88,7 @@ struct CodeBox: View {
     let name: String, text: String
     @State private var copied = false
     var body: some View {
-        ScrollView([.horizontal, .vertical]) { Text(text).font(.caption.monospaced()).foregroundStyle(Theme.ink).textSelection(.enabled).padding(10).frame(maxWidth: .infinity, alignment: .leading) }
+        ScrollView { Text(text).font(.caption.monospaced()).foregroundStyle(Theme.ink).textSelection(.enabled).fixedSize(horizontal: false, vertical: true).padding(10).frame(maxWidth: .infinity, alignment: .leading) }
             .frame(height: 190).background(Theme.deep.opacity(0.7), in: .rect(cornerRadius: 12))
         HStack {
             Button(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc") {

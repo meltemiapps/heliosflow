@@ -20,6 +20,34 @@ final class HeliosFlowUITests: XCTestCase {
         let next = app.buttons["Next"]; XCTAssertTrue(find(next, in: app)); next.tap(); next.tap()
         XCTAssertTrue(app.staticTexts["Run the inverter cables"].waitForExistence(timeout: 5)); sleep(2); shot("studio-wiring")
     }
+    func testEnlargeAndZoom() {
+        let app = launch("studio"); let open = app.buttons["Enlarge diagram"]; XCTAssertTrue(open.waitForExistence(timeout: 15)); open.tap()
+        let bigger = app.buttons["Zoom in"], smaller = app.buttons["Zoom out"]; XCTAssertTrue(bigger.waitForExistence(timeout: 5)); XCTAssertFalse(smaller.isEnabled); sleep(1); shot("zoom-fit")
+        bigger.tap(); bigger.tap(); XCTAssertTrue(smaller.isEnabled); app.swipeLeft(); sleep(1); shot("zoom-in")
+        let area = app.otherElements["zoom-area"].firstMatch; XCTAssertTrue(area.exists)
+        for _ in 0..<4 where smaller.isEnabled { area.pinch(withScale: 0.4, velocity: -2); shot("pinch-in") }; XCTAssertFalse(smaller.isEnabled, "pinch in"); area.pinch(withScale: 2, velocity: 2); XCTAssertTrue(smaller.isEnabled, "pinch out")
+        app.buttons["Close"].tap(); XCTAssertTrue(open.waitForExistence(timeout: 5))
+    }
+    func testFirstLaunchMakesAnOwnDesign() {
+        let app = launch("studio", ["-welcome"]); let make = app.buttons["Create my design"]; XCTAssertTrue(make.waitForExistence(timeout: 15)); XCTAssertFalse(make.isEnabled); shot("welcome")
+        app.buttons["Type coordinates instead"].firstMatch.tap()
+        for (n, v) in [("Latitude", "51,5"), ("Longitude", "-0.12")] {
+            let f = app.textFields.matching(NSPredicate(format: "label BEGINSWITH %@", n)).firstMatch; XCTAssertTrue(f.waitForExistence(timeout: 5)); XCTAssertTrue(find(f, in: app))
+            f.press(forDuration: 1.2); if app.menuItems["Select All"].waitForExistence(timeout: 2) { app.menuItems["Select All"].tap() }
+            f.typeText(XCUIKeyboardKey.delete.rawValue + v); app.buttons["Done"].firstMatch.tap()
+        }
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'United Kingdom'")).firstMatch.waitForExistence(timeout: 5)); XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '51.5000° N, 0.1200° W'")).firstMatch.exists); shot("welcome-place")
+        let plus = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Increment'")).firstMatch; XCTAssertTrue(find(plus, in: app)); plus.tap(); shot("welcome-loads")
+        XCTAssertTrue(make.isEnabled); make.tap()
+        XCTAssertTrue(app.staticTexts["Circuit and power flow"].waitForExistence(timeout: 5)); shot("welcome-result")
+        // iPad shows no title beside its tabs, so the name is read from the list of designs.
+        app.buttons["Designs"].firstMatch.tap(); XCTAssertTrue(app.staticTexts["My system"].firstMatch.waitForExistence(timeout: 5))
+    }
+    func testCodeBoxesWrap() {
+        let app = launch("home"); let box = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '# HeliosFlow package'")).firstMatch
+        XCTAssertTrue(box.waitForExistence(timeout: 15)); let copy = app.buttons["Copy"].firstMatch; XCTAssertTrue(find(copy, in: app))
+        XCTAssertLessThanOrEqual(box.frame.maxX, app.frame.maxX); shot("code")
+    }
     func testSafetyFlagsAMissingFuse() {
         let app = launch("studio", ["-mode", "safety"])
         let fuse = app.buttons["Main battery fuse"]; XCTAssertTrue(fuse.waitForExistence(timeout: 15)); XCTAssertEqual(fuse.value as? String, "Fitted")

@@ -87,7 +87,7 @@ struct Choice<T: Hashable, Options: View>: View {
     @ViewBuilder let options: Options
     init(_ name: String, selection: Binding<T>, @ViewBuilder options: () -> Options) { self.name = name; _selection = selection; self.options = options() }
     var body: some View {
-        HStack { Text(name).foregroundStyle(Theme.soft).accessibilityHidden(true); Spacer(minLength: 8); Picker(name, selection: $selection) { options }.labelsHidden().pickerStyle(.menu) }.frame(minHeight: 34)
+        HStack { Text(name).foregroundStyle(Theme.soft).accessibilityHidden(true); Spacer(minLength: 8); Picker(name, selection: $selection) { options }.labelsHidden().pickerStyle(.menu).layoutPriority(1) }.frame(minHeight: 34)
     }
 }
 
@@ -102,6 +102,8 @@ struct NumberField: View {
     let label: String, unit: String, range: ClosedRange<Double>
     var digits = 2
     @Binding var value: Double
+    @State private var text = ""
+    @FocusState private var editing: Bool
     init(_ label: String, _ value: Binding<Double>, unit: String = "", in range: ClosedRange<Double>, digits: Int = 2) {
         self.label = label; _value = value; self.unit = unit; self.range = range; self.digits = digits
     }
@@ -112,8 +114,7 @@ struct NumberField: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label).font(.footnote).foregroundStyle(Theme.soft).lineLimit(2, reservesSpace: false)
             HStack(spacing: 6) {
-                TextField(label, value: Binding(get: { value }, set: { value = $0.isFinite ? min(range.upperBound, max(range.lowerBound, $0)) : value }),
-                          format: .number.grouping(.never).precision(.fractionLength(0...digits)))
+                TextField(label, text: $text).focused($editing)
                     .textFieldStyle(.plain).labelsHidden().monospacedDigit().accessibilityLabel(unit.isEmpty ? label : "\(label), \(unit)")
                 #if os(iOS)
                     .keyboardType(range.lowerBound < 0 ? .numbersAndPunctuation : digits == 0 ? .numberPad : .decimalPad)
@@ -124,6 +125,9 @@ struct NumberField: View {
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(0.14)).allowsHitTesting(false))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        .onChange(of: value, initial: true) { if !editing { text = num(value, digits) } }
+        .onChange(of: editing) { if !editing { text = num(value, digits) } }
+        .onChange(of: text) { if editing, let v = typedNumber(text) { value = min(range.upperBound, max(range.lowerBound, v)) } }
     }
 }
 

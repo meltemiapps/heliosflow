@@ -11,6 +11,7 @@ struct StudioView: View {
         return a.firstIndex(of: "-mode").flatMap { a.indices.contains($0 + 1) ? Mode.allCases.first { $0.rawValue.lowercased().hasSuffix(a[a.firstIndex(of: "-mode")! + 1]) } : nil } ?? .flow
     }()
     @State private var sheet: Sheet?
+    @State private var enlarged = false
     enum Sheet: String, Identifiable { case designs, export; var id: String { rawValue } }
 
     var body: some View {
@@ -19,10 +20,13 @@ struct StudioView: View {
             Card(title: "Circuit and power flow", icon: "bolt") {
                 Picker("View", selection: $mode) { ForEach(Mode.allCases) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).labelsHidden()
                 switch mode {
-                case .flow: FlowPanel()
-                case .wiring: WiringPanel()
-                case .safety: SafetyPanel()
+                case .flow: FlowPanel(enlarged: $enlarged)
+                case .wiring: WiringPanel(enlarged: $enlarged)
+                case .safety: SafetyPanel(enlarged: $enlarged)
                 }
+            }
+            .overlay(alignment: .topTrailing) {
+                Button("Enlarge diagram", systemImage: "arrow.up.left.and.arrow.down.right") { enlarged = true }.labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(Theme.amber).frame(width: 52, height: 50).contentShape(.rect)
             }
         } right: {
             BudgetCard(open: { tab = .calculator })
@@ -89,12 +93,13 @@ struct BudgetCard: View {
 
 struct FlowPanel: View {
     @Environment(Studio.self) private var studio
+    @Binding var enlarged: Bool
     @State private var month = Calendar.current.component(.month, from: .now) - 1
     @State private var hour = 13.0
     @State private var day: [FlowState] = []
     var body: some View {
         let f = day.indices.contains(Int(hour)) ? day[Int(hour)] : studio.design.simulateDay(month: month)[Int(hour)]
-        CircuitView(design: studio.design, report: studio.report, flow: f).frame(maxWidth: 560).frame(maxWidth: .infinity)
+        Diagram(circuit: CircuitView(design: studio.design, report: studio.report, flow: f), enlarged: $enlarged)
         HStack {
             Text(String(format: "%02d:00", Int(hour))).monospacedDigit().fontWeight(.semibold)
             Slider(value: $hour, in: 0...23, step: 1) { Text("Hour") }.labelsHidden().accessibilityValue("\(Int(hour)) hours")
@@ -111,6 +116,7 @@ struct FlowPanel: View {
 
 struct WiringPanel: View {
     @Environment(Studio.self) private var studio
+    @Binding var enlarged: Bool
     @Environment(\.accessibilityReduceMotion) private var still
     @State private var step = 0
     @State private var progress = 0.0
@@ -142,8 +148,7 @@ struct WiringPanel: View {
                 if step < steps.count - 1 { go(step + 1) } else { playing = false }
             }
         }
-        CircuitView(design: studio.design, report: studio.report, shownWires: Set(steps[...step].flatMap(\.wires)), fresh: Set(s.wires), progress: progress, freshNodes: Set(s.nodes))
-            .frame(maxWidth: 560).frame(maxWidth: .infinity)
+        Diagram(circuit: CircuitView(design: studio.design, report: studio.report, shownWires: Set(steps[...step].flatMap(\.wires)), fresh: Set(s.wires), progress: progress, freshNodes: Set(s.nodes)), enlarged: $enlarged)
         Note("Practise the order here first. Work on the real system with every isolator off, and leave mains wiring to a qualified person.")
     }
     private func go(_ n: Int) { step = min(steps.count - 1, max(0, n)) }
@@ -155,9 +160,10 @@ struct WiringPanel: View {
 
 struct SafetyPanel: View {
     @Environment(Studio.self) private var studio
+    @Binding var enlarged: Bool
     var body: some View {
         @Bindable var studio = studio
-        CircuitView(design: studio.design, report: studio.report) { p in toggle(p) }.frame(maxWidth: 560).frame(maxWidth: .infinity)
+        Diagram(circuit: CircuitView(design: studio.design, report: studio.report, onTap: { p in toggle(p) }), enlarged: $enlarged)
         Note("Tap a safety part to remove it or put it back, and see what goes wrong without it.")
         Verdict(report: studio.report)
         FindingList(findings: studio.report.protection)

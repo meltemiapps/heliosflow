@@ -33,7 +33,7 @@ enum Files {
             ImageRenderer(content: page).render { _, draw in pdf.beginPDFPage(nil); draw(pdf); pdf.endPDFPage() }
         }
         func line(_ a: String, _ b: String) -> some View { HStack(alignment: .firstTextBaseline) { Text(a).foregroundStyle(.gray); Spacer(); Text(b).multilineTextAlignment(.trailing) } }
-        add(CircuitView(design: d, report: r, look: .print).frame(width: 455).frame(maxWidth: .infinity))
+        add(CircuitView(design: d, report: r, look: .print, textScale: 1).frame(width: 455).frame(maxWidth: .infinity))
         add(VStack(spacing: 5) {
             line("Location", "\(place(d.site.latitude, d.site.longitude)), \(d.regionInfo.name)"); line("Tilt and direction", "\(num(d.site.tilt, 0))°, \(facing(d.site.azimuth))"); line("Local supply", d.regionInfo.supply)
             line("Daily use from the battery", kWh(r.load.batteryWh)); line("Array", "\(d.panelCount) × \(num(d.panel.watts, 0)) W, \(d.panelsInSeries) in series, \(r.strings) strings"); line("Sun hours used", num(r.designSunHours, 2)); line("Production", kWh(r.designProductionWh))

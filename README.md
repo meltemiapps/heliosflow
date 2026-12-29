@@ -28,11 +28,11 @@ Needs Xcode 27, XcodeGen and Node 22. The scripts keep every build file on the P
 ```bash
 scripts/test.sh                    # unit tests, web tests and build, app builds
 scripts/uitest.sh "Basket iPhone"  # screen tests on one existing simulator
-scripts/ship-testflight.sh         # archive, check and upload to TestFlight
+scripts/ship-testflight.sh ios     # archive, check and upload to TestFlight; or mac
 cd web && npm start                # the web app on http://localhost:8737
 ```
 
-`web/dist` is a static site: put it on any HTTPS host.
+`web/dist` is a static site: put it on any HTTPS host. `scripts/publish-web.sh` puts it on GitHub Pages: https://meltemiapps.github.io/heliosflow/
 
 ## Data
 

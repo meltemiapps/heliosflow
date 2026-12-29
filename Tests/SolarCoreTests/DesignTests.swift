@@ -120,6 +120,23 @@ import Testing
     }
 }
 
+@Suite struct TypedNumberTests {
+    @Test(arguments: [("49.5", 49.5), ("49,5", 49.5), ("-0,12", -0.12), ("\u{2212}0.27", -0.27), ("1,234.5", 1234.5), ("1.234,5", 1234.5), ("51.", 51), (".5", 0.5), (" 12 ", 12)]) func acceptsBothMarks(_ t: (String, Double)) { #expect(typedNumber(t.0) == t.1) }
+    @Test(arguments: ["", "-", "abc", "nan", "inf", "0x1F", "1e5"]) func refusesTheRest(_ t: String) { #expect(typedNumber(t) == nil) }
+}
+
+@Suite struct StarterTests {
+    /// A first design must carry its loads and be safe wherever the person lives, in summer sun or polar night.
+    @Test(arguments: [(51.5, -0.12), (37.98, 23.73), (-1.29, 36.82), (-37.81, 144.96), (37.77, -122.41), (35.68, 139.69), (69.65, 18.95)]) func hasNoDangers(_ p: (Double, Double)) {
+        let loads = [[Load(name: "Laptop", watts: 60, hoursPerDay: 6)], SystemDesign.example.loads, [Load(name: "Induction hob", watts: 1800, hoursPerDay: 1), Load(name: "Air conditioner", watts: 900, quantity: 2, hoursPerDay: 5, surge: 4)], [Load(name: "Internet router", watts: 12, hoursPerDay: 24, isDC: true)]]
+        for l in loads {
+            let d = SystemDesign.starter(loads: l, latitude: p.0, longitude: p.1), r = d.evaluate()
+            #expect(d.loads == l && d.site.latitude == p.0 && d.name == "My system")
+            #expect((r.sizing + r.protection).filter { $0.level == .danger }.map { $0.title + ": " + $0.detail } == [], "\(p) \(l[0].name), \(d.panelCount) panels")
+        }
+    }
+}
+
 /// Inputs and answers shared with the web version. HELIOS_WRITE_VECTORS=1 rewrites the file after an intended change.
 @Suite struct SharedVectorTests {
     struct Vector: Codable { var design: SystemDesign; var report: Report; var day: [FlowState]; var svg: String; var yaml: String; var csv: String; var tilts: Sun.Tilts }

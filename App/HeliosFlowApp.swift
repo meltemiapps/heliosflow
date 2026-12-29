@@ -23,7 +23,7 @@ struct HeliosFlowApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView().environment(studio).modelContainer(container).preferredColorScheme(.dark).tint(Theme.amber)
+            Group { if studio.isNew { WelcomeView() } else { RootView() } }.environment(studio).modelContainer(container).preferredColorScheme(.dark).tint(Theme.amber)
             #if os(macOS)
                 .frame(minWidth: 760, minHeight: 600)
             #endif
