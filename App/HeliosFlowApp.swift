@@ -22,14 +22,15 @@ struct HeliosFlowApp: App {
     }
 
     var body: some Scene {
-        WindowGroup {
+        // A fixed name: the default one comes from the view's type, so an update that changes the view could open without a window on the Mac.
+        WindowGroup(id: "main") {
             Group { if studio.isNew { WelcomeView() } else { RootView() } }.environment(studio).modelContainer(container).preferredColorScheme(.dark).tint(Theme.amber)
             #if os(macOS)
                 .frame(minWidth: 760, minHeight: 600)
             #endif
         }
         #if os(macOS)
-        .defaultSize(width: 1200, height: 860)
+        .defaultSize(width: 1200, height: 860).restorationBehavior(.disabled)
         #endif
     }
 }
