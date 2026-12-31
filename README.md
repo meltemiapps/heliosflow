@@ -1,6 +1,6 @@
 # HeliosFlow
 
-Design, check and learn to build an off-grid solar system. For iPhone, iPad, Mac and the web. Free, open source, works offline, no tracking.
+Design, check and learn to build an off-grid solar system. For iPhone, iPad, Mac and the web. Open source, works offline, no tracking.
 
 - **Circuit studio:** a live schematic with animated power flow hour by hour, a step-by-step wiring playback, and a safety view where you can remove a fuse and see what goes wrong.
 - **Calculator:** loads, battery bank, array, inverter and surge, MPPT string limits with cold-weather voltage (NEC 690.7), cable size and voltage drop, fuses, and capacitor pre-charge.
